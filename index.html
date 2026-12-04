@@ -1,0 +1,15 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JUNC packages</title>
+<style>body{font:15px/1.5 monospace;max-width:46rem;margin:2rem auto;padding:0 1rem}pre{background:#eee;padding:.75rem;overflow-x:auto}</style>
+<h1>JUNC packages</h1>
+<p>Signed pacman repositories for <a href="https://github.com/ejsergeev/junc">JUNC</a>
+(x86_64, aarch64). <code>junc-testing</code> follows every change on main.</p>
+<p>Signing key: <a href="junc.asc">junc.asc</a>, fingerprint <code>B130 F900 1007 A789 6B80 6280 A114 4334 DB94 F1F1</code>.</p>
+<pre>curl -fsSL https://ejsergeev.github.io/junc-pkgs/junc.asc -o /tmp/junc.asc
+sudo pacman-key --add /tmp/junc.asc
+sudo pacman-key --lsign-key B130F9001007A7896B806280A1144334DB94F1F1
+printf '\n[junc-testing]\nServer = https://ejsergeev.github.io/junc-pkgs/$repo/$arch\n' | sudo tee -a /etc/pacman.conf
+sudo pacman -Syu junc-keyring junc-gui</pre>
+<p>On Omarchy, which runs system upgrades through <code>omarchy update</code>: run that, then <code>sudo pacman -S junc-keyring junc-gui</code>.</p>
